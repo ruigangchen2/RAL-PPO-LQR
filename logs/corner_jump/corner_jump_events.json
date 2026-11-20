@@ -1,0 +1,16 @@
+{
+  "B_index": 198,
+  "W_takeoff_index": 210,
+  "C_index": 403,
+  "B_error_cm": 8.52609,
+  "C_error_cm": 5.594265937805176,
+  "second_side_rms": 0.1222032681107521,
+  "second_excursion_cm": 6.110876798629761,
+  "late_min": 4.581812,
+  "B_old_cm": 3.3084750175476074,
+  "B_new_cm": -7.904990017414093,
+  "C_old_cm": -2.44213342666626,
+  "C_new_cm": -4.822421073913574,
+  "new_touch": 5.5060306,
+  "hold_fraction": 1.0
+}
