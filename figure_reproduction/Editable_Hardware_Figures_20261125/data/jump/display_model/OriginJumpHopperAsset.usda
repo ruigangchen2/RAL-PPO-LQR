@@ -1,0 +1,65 @@
+#usda 1.0
+(
+    defaultPrim = "Drone"
+    subLayers = [@HopperAsset.usd@]
+)
+# User-selected20261103 research plant. COM locations and moving15g are estimates.
+# Origin A remains the Vicon/IMU plane. Ground in Sim is0; Vicon ground is25mm.
+over "Drone" {
+    over "Body" {
+        over "jump_base_visual" {
+            color3f[] primvars:displayColor = [(0.62, 0.62, 0.60)]
+        }
+        over "visual_spring_0" {
+            color3f[] primvars:displayColor = [(0.015, 0.015, 0.015)]
+        }
+        over "visual_spring_1" {
+            color3f[] primvars:displayColor = [(0.015, 0.015, 0.015)]
+        }
+        over "visual_spring_2" {
+            color3f[] primvars:displayColor = [(0.015, 0.015, 0.015)]
+        }
+        over "visual_spring_3" {
+            color3f[] primvars:displayColor = [(0.015, 0.015, 0.015)]
+        }
+        float physxRigidBody:linearDamping = 0
+        float physxRigidBody:angularDamping = 0
+        float physics:mass = 0.14800000000000002
+        float3 physics:centerOfMass = (0, 0, -0.030878378378378375)
+        float3 physics:diagonalInertia = (0.00046613349646452171, 0.0004342239702927735, 0.00061719741819073551)
+    }
+    over "SpringLeg" {
+        color3f[] primvars:displayColor = [(0.015, 0.015, 0.015)]
+        over "jump_leg_visual" {
+            color3f[] primvars:displayColor = [(0.62, 0.62, 0.60)]
+            # User-selected placement: another 5mm below the approved position in 4750414.
+            double3 xformOp:translate = (9.313225746154785e-10, -2.3283064356713346e-9, 0.17935430681705473)
+        }
+        over "real_rod_14cm" {
+            color3f[] primvars:displayColor = [(0.62, 0.62, 0.60)]
+        }
+        # Display-only continuation to the relocated support; no collider.
+        def Cylinder "rod_visual_extension" {
+            uniform token axis = "Z"
+            double height = 0.018
+            double radius = 0.003
+            color3f[] primvars:displayColor = [(0.62, 0.62, 0.60)]
+            double3 xformOp:translate = (0, 0, 0.149)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        float physxRigidBody:linearDamping = 0
+        float physxRigidBody:angularDamping = 0
+        double3 xformOp:translate = (0, 0, -0.273)
+        float physics:mass = 0.014999999999999999
+        float3 physics:centerOfMass = (0, 0, 0.051333333333333314)
+        float3 physics:diagonalInertia = (3.2595149999999999e-05, 3.2595149999999999e-05, 2.7990000000000001e-07)
+    }
+    over "center_spring_joint" {
+        point3f physics:localPos1 = (0, 0, 0.198)
+        float physics:lowerLimit = 0
+        float physics:upperLimit = 0.086
+        float drive:linear:physics:stiffness = 560
+        float drive:linear:physics:damping = 0.6
+        float drive:linear:physics:targetPosition = 0
+    }
+}

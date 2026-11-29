@@ -1,0 +1,140 @@
+{
+  "policy_sha256": "1a6fbdbab453cfae2490953b4b78f241b8249f2a63c73577f06520860c3df6b7",
+  "policy_input_name": "obs",
+  "policy_output_name": "actions",
+  "release": "QH45_V41_MODEL600_WASD_0P5M",
+  "policy_input_dim": 45,
+  "policy_output_dim": 4,
+  "runtime_sha256": "af74cd28d1813a1b71ded923e3065cb34c78cc881a4d9e90dd33b38d16db3bef",
+  "identified_model": {
+    "profile": "sysid155_20261020_A_obs45_next_target_v1",
+    "nominal_total_mass_kg": 0.155,
+    "controller_inertias_kg_m2": [
+      0.001016642785,
+      0.0009759686404,
+      0.00055
+    ],
+    "yaw_model": "kappa_force_plus_effective_acceleration_A",
+    "yaw_kappa_m": 0.011069143101433988,
+    "yaw_Cacc_Nm_s": 0.001083365948332391,
+    "thrust_coefficients_N": [
+      -0.3647607454907179,
+      0.9884448461365533,
+      0.0028762422544365922
+    ],
+    "thrust_support_w": [
+      0.2437326064,
+      0.7331279315
+    ],
+    "thrust_extension": "linear_to_zero_below_support_tangent_above_support",
+    "voltage_reference_V": 3.9812498092651367,
+    "motor_tau_s": 0.08,
+    "motor_tau_random_range_s": [
+      0.04923076923076923,
+      0.11076923076923076
+    ],
+    "fixed_command_delay_s": 0.018305,
+    "mean_total_delay_budget_s": 0.02,
+    "max_motor_command": 0.999,
+    "leg_mass_assumption_kg": 0.01,
+    "reference_leg_offset_z_m": 0.261354247959697,
+    "reference_joint_position_m": 0.0,
+    "lqr_model": "exact_ZOH_actuator_acceleration_and_fixed_transport",
+    "inertia_randomization": "original_per_link_xy_uniform_z_geometric_mean"
+  },
+  "controller_parameter_label": "QH45V8_SYSID155_20261020_A_DYNAMIC_LQR_OBS45",
+  "com_port": "COM9",
+  "baud_rate": 115200,
+  "hover_controller": {
+    "framework": "run_group4(2).py",
+    "framework_sha256": "06ddd1556c3de425d5bd93b3866a172d1634044cbba5d2e125c8321c903e8d96",
+    "mode": "origin_xy_yaw0_mature_group4",
+    "controller_core": "QH45_V5_155g_mature_hover_LQR_static_allocation",
+    "mass_kg": 0.155,
+    "inertias_kg_m2": [
+      0.001016642785,
+      0.0009759686404,
+      0.00055
+    ],
+    "motor_tau_s": 0.08,
+    "yaw_reaction_coefficient": 0.007052685798,
+    "yaw_acceleration_coefficient": 0.001063536594,
+    "height_target_m": 1.0,
+    "height_slew_m_s": 0.0,
+    "spool_time_s": 0.0
+  },
+  "vicon_host": "localhost:801",
+  "protocol": {
+    "frame_bytes": 34,
+    "format": "<BBI6hffHHH",
+    "command_bytes": 10,
+    "command_format": "<BB4H",
+    "clock": "FC CPU-cycle ms; no empirical rescaling",
+    "status_low_bits": {
+      "0x10": "INA invalid",
+      "0x20": "IMU clipping",
+      "0x40": "acceleration delta/vibration"
+    },
+    "status_high_bits": "bits8..10 INA fault reason, bits11..15 HAL I2C error"
+  },
+  "rolling_targets": {
+    "queue_size": 2,
+    "initial_coordinates": "jump_entry_xy",
+    "operator_keys": [
+      "W",
+      "S",
+      "A",
+      "D"
+    ],
+    "fifo_step_m": 0.5,
+    "hover_nudge_step_m": 0.05,
+    "apex_target_m": 1.0,
+    "apex_tolerance_m": 0.1,
+    "landing_radius_m_inclusive": 0.1
+  },
+  "battery_voltage_fallback": {
+    "enabled": true,
+    "warning_after_s": 0.05,
+    "fallback": "last_valid_measurement_or_identified_model_reference",
+    "reference_voltage_v": 3.9812498092651367,
+    "persistent_invalid_action": "continue_control_nonfatal"
+  },
+  "log_note": "Deployment diagnostics only; obs[0:42] preserves obs43 and obs[43:44] is FIFO next-target C body XY.",
+  "calibration": {
+    "samples": 400,
+    "accel_bias": [
+      0.12479972631513933,
+      0.6627545741406731,
+      1.6801568087873164
+    ],
+    "gyro_bias": [
+      -0.09192510820984101,
+      0.003155427580587314,
+      0.01804393748022181
+    ]
+  },
+  "origin_xyz_m": [
+    2.293118494148209,
+    2.243460357970982,
+    0.36812881346614973
+  ],
+  "takeoff_origin_a_xy": [
+    2.293118476867676,
+    2.2434604167938232
+  ],
+  "current_target_b_xy": [
+    2.293118476867676,
+    2.2434604167938232
+  ],
+  "next_target_c_xy": [
+    2.293118476867676,
+    2.2434604167938232
+  ],
+  "finish_reason": "operator_exit",
+  "shutdown_zero_sent": true,
+  "cleanup_errors": [],
+  "decoder": {
+    "duplicate_frames": 0,
+    "discarded_bytes": 0
+  }
+}

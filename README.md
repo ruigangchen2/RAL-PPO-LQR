@@ -2,6 +2,10 @@
 
 Corner Jump figure, source trace, and local plotting code for the 750-checkpoint Isaac simulation. The robot performs two consecutive 1 m hops along +Y and then +X. The replay uses seed 964 and simulation environment 45.
 
+## Reproduce the four figures
+
+[Figure reproduction package](figure_reproduction/) includes the four reference PDFs, Python plotting code, source data, and model assets. Follow its Python 3.12 setup instructions, then run `reproduce.py` to regenerate all four figures locally.
+
 ## Contents
 
 | Path | Contents |
