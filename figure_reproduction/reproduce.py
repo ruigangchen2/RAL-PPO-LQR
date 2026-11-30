@@ -1,4 +1,4 @@
-"""Regenerate the four RA-L figures using the bundled inputs."""
+"""Regenerate the five RA-L figures using the bundled inputs."""
 
 import argparse
 from pathlib import Path
@@ -21,6 +21,8 @@ def main():
          "--output", output_dir / "QH45_750_simulation_corner.pdf"),
         (HARDWARE / "03_jump_trajectory.py", "--output-dir", output_dir),
         (HARDWARE / "plot_landing_comparison.py", "--output-dir", output_dir),
+        (ROOT / "02_power_and_motor_thrust" / "plot_power_and_motor_thrust.py",
+         "--output", output_dir / "02_power_and_motor_thrust.pdf"),
     )
     for script, option, destination in steps:
         print(f"Running {script.name}", flush=True)

@@ -1,12 +1,32 @@
 # RAL-PPO-LQR
 
-Corner Jump figure, source trace, and local plotting code for the 750-checkpoint Isaac simulation. The robot performs two consecutive 1 m hops along +Y and then +X. The replay uses seed 964 and simulation environment 45.
+## Reproduce the five figures
 
-## Reproduce the four figures
+Use **Python 3.12**. Start in the downloaded repository root, where `README.md`, `requirements.txt`, and `reproduce.py` are located. The [figure reproduction package](figure_reproduction/) includes the plotting code, data, model assets, and five reference PDFs.
 
-[Figure reproduction package](figure_reproduction/) includes the four reference PDFs, Python plotting code, source data, and model assets. Follow its Python 3.12 setup instructions, then run `reproduce.py` to regenerate all four figures locally.
+### macOS and Linux
 
-## Contents
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python reproduce.py
+```
+
+### Windows PowerShell
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe reproduce.py
+```
+
+The PDFs are written under `figure_reproduction/output/`. Plotting uses the bundled data and runs locally without Isaac Sim. See the [figure list and data notes](figure_reproduction/README.md).
+
+## Original Corner Jump package
+
+The original 750-checkpoint Isaac simulation performs two consecutive 1 m hops along +Y and then +X. The replay uses seed 964 and simulation environment 45.
+
+### Original files
 
 | Path | Contents |
 | --- | --- |
@@ -14,7 +34,7 @@ Corner Jump figure, source trace, and local plotting code for the 750-checkpoint
 | [codex/](codex/) | Python plotting script, dependencies, and robot mesh asset |
 | [figures/corner_jump.png](figures/corner_jump.png) | 300 dpi Corner Jump figure |
 
-## Reproduce the figure locally
+### Reproduce the original Corner Jump PNG
 
 Use Python 3.12. Run these commands from the repository root.
 
